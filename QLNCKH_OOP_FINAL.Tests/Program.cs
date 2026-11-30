@@ -58,7 +58,7 @@ internal static class ATests
             catch (Exception ex)
             {
                 failures++;
-                Console.WriteLine($"FAIL {code}: {name} — {ex.Message}");
+                Console.WriteLine($"FAIL {code}: {name} - {ex.Message}");
             }
         }
         Console.WriteLine($"Kết quả: {cases.Length - failures}/{cases.Length} ca đạt.");

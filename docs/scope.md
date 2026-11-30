@@ -26,8 +26,8 @@ Thiết kế gồm ba tác nhân. Menu chọn vai trò để minh họa cách se
 - **Tác nhân:** Chuyên viên.
 - **Mô tả:** Thêm đơn vị hoặc sửa tên đơn vị đã có, lưu hồ sơ nhà nghiên cứu và tra cứu lịch sử lãnh đạo từ dữ liệu đã nạp.
 - **Dữ liệu vào:** Mã, tên, ngày thành lập (đơn vị); Mã, mã đơn vị, họ tên, email (nhà nghiên cứu).
-- **Điều kiện hợp lệ:** Mã đơn vị và mã nhà nghiên cứu được bỏ khoảng trắng hai đầu trước khi tra hồ sơ. Đơn vị tham chiếu phải tồn tại. Email phải có dấu `@` ở giữa chuỗi và duy nhất giữa các hồ sơ, so sánh không phân biệt hoa thường.
-- **Khi cập nhật:** Giữ nguyên ngày thành lập của đơn vị đã có. Menu giữ học hàm hoặc học vị, số điện thoại, tổ chức và cờ giảng viên khi sửa hồ sơ cơ bản. Caller gọi trực tiếp `SaveResearcher` cần truyền lại các trường tùy chọn muốn giữ.
+- **Điều kiện hợp lệ:** Mã đơn vị và mã nhà nghiên cứu được bỏ khoảng trắng hai đầu trước khi tra hồ sơ. Đơn vị tham chiếu phải tồn tại. Email sau khi bỏ khoảng trắng hai đầu phải chứa `@`, không bắt đầu hoặc kết thúc bằng `@`, và không trùng với email của hồ sơ khác khi so sánh không phân biệt hoa thường.
+- **Khi cập nhật:** Giữ nguyên ngày thành lập của đơn vị đã có. Menu giữ học hàm hoặc học vị, số điện thoại, tổ chức và thuộc tính xác định nhà nghiên cứu có phải giảng viên khi sửa hồ sơ cơ bản. Khi gọi trực tiếp `SaveResearcher`, cần truyền lại các trường tùy chọn muốn giữ.
 - **Hàm điều khiển:** `PeopleService.SaveDepartment()`, `PeopleService.SaveResearcher()`, `PeopleService.GetHeadHistory()`.
 
 #### UC02: Đề xuất đề tài nghiên cứu
