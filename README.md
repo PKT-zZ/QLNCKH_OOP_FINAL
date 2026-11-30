@@ -4,33 +4,32 @@ Bài tập lớn môn Lập trình hướng đối tượng, thực hiện theo 
 
 ## Bộ tài liệu nộp
 
-- [Báo cáo đã ghép bìa](docs/MI4090_Nhom10_BaoCaoCuoiKy_QuanLyNCKH.pdf) có 59 trang, gồm 20 sơ đồ UML đã duyệt và Phụ lục D với [liên kết kho mã nguồn](https://github.com/PKT-zZ/QLNCKH_OOP_FINAL).
+- [Báo cáo bài tập lớn](docs/MI4090_Nhom10_BaoCaoCuoiKy_QuanLyNCKH.pdf).
 - [Nhật ký 67 ca kiểm thử](evidence/nhat-ky-kiem-thu.txt), [39 lượt kiểm tra tích hợp](evidence/ket-qua-demo-tich-hop.txt), [kết quả mở lại P003](evidence/ket-qua-mo-lai-P003.txt) và [ảnh tra cứu P002](evidence/output_test.png).
 - [Bản chạy sẵn cho Windows x64](release/win-x64/) gồm EXE, cấu hình, dữ liệu mẫu và [hướng dẫn chạy](release/win-x64/HUONG_DAN_CHAY.md).
 
 ## 1. Phạm vi
 
-Phiên bản hiện tại có chức năng quản lý đơn vị và nhà nghiên cứu (UC01), đề xuất đề tài (UC02), gán thành viên và phê duyệt (UC03), quản lý nguồn và phân bổ kinh phí (UC04). Phân hệ B bổ sung lập hội đồng nghiệm thu (UC05), ghi điểm và hoàn thành đề tài (UC06), ghi bài báo và sản phẩm bàn giao (UC07), báo cáo và tra cứu (UC08). Menu có hai báo cáo kinh phí (theo đề tài, theo nguồn) và hai báo cáo đầu ra (theo đề tài, theo loại). Việc đổi vai trò trong menu dùng để minh họa phân quyền.
+Hệ thống quản lý đơn vị và nhà nghiên cứu (UC01), đề xuất đề tài (UC02), gán thành viên và phê duyệt (UC03), quản lý nguồn và phân bổ kinh phí (UC04). Hệ thống hỗ trợ lập hội đồng nghiệm thu (UC05), ghi điểm và hoàn thành đề tài (UC06), ghi bài báo và sản phẩm bàn giao (UC07), báo cáo và tra cứu (UC08). Menu có hai báo cáo kinh phí (theo đề tài, theo nguồn) và hai báo cáo đầu ra (theo đề tài, theo loại). Việc đổi vai trò trong menu dùng để minh họa phân quyền.
 
-Phạm vi thiết kế của nhóm gồm tám ca sử dụng. Luồng đầy đủ: nhà nghiên cứu → đề tài → chủ nhiệm → duyệt → kinh phí → hội đồng → điểm → đầu ra → hoàn thành → báo cáo. Xem [đặc tả nghiệp vụ](docs/scope.md) và [sơ đồ UML](docs/uml.md).
+Luồng nghiệp vụ: nhà nghiên cứu → đề tài → chủ nhiệm → duyệt → kinh phí → hội đồng → điểm → đầu ra → hoàn thành → báo cáo. Xem [đặc tả nghiệp vụ](docs/scope.md) và [sơ đồ UML](docs/uml.md).
 
 ## 2. Tổ chức mã nguồn
 
 | Thư mục | Trách nhiệm |
 |---|---|
 | `Presentation/` | Menu, nhập liệu và hiển thị lỗi. |
-| `Business/` | Thực thể, quy tắc nghiệp vụ, kiểm tra vai trò và hợp đồng lưu trữ. |
+| `Business/` | Thực thể, quy tắc nghiệp vụ, kiểm tra vai trò và giao diện kho dữ liệu. |
 | `Data/` | Kho dữ liệu trong bộ nhớ, kho JSON và dữ liệu mẫu. |
 | `QLNCKH_OOP_FINAL.Tests/` | Kiểm thử nghiệp vụ trong bộ nhớ và kiểm thử mở tệp qua ứng dụng thật. |
 
-`ResearchProject` dùng State để xử lý chuyển trạng thái. Báo cáo kinh phí dùng hai cài đặt của `IReportStrategy`, theo đề tài và theo nguồn. `ICompletionEvidence` là hợp đồng để phân hệ nghiệm thu cung cấp điều kiện hoàn thành đề tài, do `ResultCompletionEvidence` (phân hệ B) cài đặt trên dữ liệu thật. UC07 dùng Factory Method (`ResearchOutputCreator`, `PaperCreator`, `DeliverableCreator`) để tạo `Paper` hoặc `ProjectDeliverable`, cùng kế thừa `ResearchOutput`. Báo cáo đầu ra dùng thêm `OutputByProjectStrategy` và `OutputByTypeStrategy`.
+`ResearchProject` dùng State để xử lý chuyển trạng thái. Báo cáo kinh phí dùng hai lớp triển khai `IReportStrategy`, theo đề tài và theo nguồn. `ICompletionEvidence` là interface kiểm tra điều kiện hoàn thành đề tài. `ResultCompletionEvidence` kiểm tra điểm hội đồng và đầu ra trong kho kết quả. UC07 dùng Factory Method (`ResearchOutputCreator`, `PaperCreator`, `DeliverableCreator`) để tạo `Paper` hoặc `ProjectDeliverable`, cùng kế thừa `ResearchOutput`. Báo cáo đầu ra dùng thêm `OutputByProjectStrategy` và `OutputByTypeStrategy`.
 
 ## 3. Cài đặt và chạy
 
-Cài **.NET 8 SDK** để build và chạy kiểm thử. Dùng `dotnet --list-sdks` để kiểm tra có bản `8.0.x`. Tại thư mục chứa `QLNCKH_OOP_FINAL.csproj`, chạy hai lệnh sau.
+Cài **.NET 8 SDK** để build và chạy kiểm thử. Dùng `dotnet --list-sdks` để kiểm tra có bản `8.0.x`. Tại thư mục chứa `QLNCKH_OOP_FINAL.csproj`, chạy:
 
 ```powershell
-dotnet build .\QLNCKH_OOP_FINAL.csproj
 dotnet run --project .\QLNCKH_OOP_FINAL.csproj
 ```
 
@@ -42,12 +41,12 @@ dotnet run --project .\QLNCKH_OOP_FINAL.csproj
 
 Trên Windows x64 đã cài **.NET 8 Runtime x64**, mở `release/win-x64/QLNCKH_OOP_FINAL.exe` từ thư mục repo có quyền ghi. Giữ `config/appsettings.json` và `Data/seed.json` trong các thư mục con cạnh EXE. Lần đầu chạy, ứng dụng tạo `data/nckh.json` từ dữ liệu mẫu.
 
-Nhóm đã mở EXE và tra cứu thành công P002 trên hai máy Windows 11 x64. Nhật ký kiểm thử và ảnh tra cứu được dẫn ở phần Bộ tài liệu nộp.
+Nhóm đã mở EXE và tra cứu thành công P002 trên hai máy Windows 11 x64. Gói `QLNCKH_OOP_win-x64_3c335d9.zip` có thể được cung cấp riêng. Nhật ký kiểm thử và ảnh tra cứu được dẫn ở phần Bộ tài liệu nộp.
 
 Nếu cần tự dựng một bản EXE từ mã nguồn bằng .NET 8 SDK, xuất sang một thư mục riêng:
 
 ```powershell
-dotnet publish .\QLNCKH_OOP_FINAL.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o .\dist\local-publish
+dotnet publish .\QLNCKH_OOP_FINAL.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:DebugType=None -p:EnableSingleFileAnalyzer=false -o .\dist\local-publish
 .\dist\local-publish\QLNCKH_OOP_FINAL.exe
 ```
 
@@ -64,15 +63,9 @@ Bộ kiểm thử tự chuẩn bị dữ liệu và chạy đủ ba nhóm bằng
 
 ## 5. Kịch bản trình diễn hai phân hệ
 
-Dùng thư mục chạy mới để thực hiện đúng các mã trong kịch bản, kể cả khi đã demo trước đó. Trên Windows x64, mở PowerShell tại thư mục repo và chạy các lệnh sau.
+Tạo thư mục mới có quyền ghi, sao chép EXE, thư mục `config` và tệp `Data/seed.json` từ `release/win-x64`, giữ nguyên vị trí tương đối. Bảo đảm thư mục mới chưa có `data/nckh.json` để chương trình khởi tạo từ seed.
 
-```powershell
-$demo = Join-Path $env:TEMP ('oop-demo-' + [guid]::NewGuid().ToString('N'))
-dotnet publish .\QLNCKH_OOP_FINAL.csproj -c Release -r win-x64 --self-contained false -o $demo
-if ($LASTEXITCODE -eq 0) { & (Join-Path $demo 'QLNCKH_OOP_FINAL.exe') }
-```
-
-Ở các bước cần thoát rồi mở lại, dùng `& (Join-Path $demo 'QLNCKH_OOP_FINAL.exe')` trong cùng cửa sổ PowerShell để đọc tiếp dữ liệu của lượt demo. Nhập ngày theo dạng `yyyy-MM-dd`.
+Khi cần thoát và mở lại, dùng EXE trong cùng thư mục chạy để đọc tiếp dữ liệu của lượt demo. Nhập ngày theo dạng `yyyy-MM-dd`.
 
 1. Ở vai trò Chuyên viên, chọn **10** và nhập `D01` để xem lịch sử lãnh đạo đơn vị.
 2. Chọn **2**, rồi chọn **2** và nhập `R001` để vào vai Nhà nghiên cứu. Chọn **5**, tạo đề tài `P003` loại `C01`, tên *Nghiên cứu phân loại văn bản*, bắt đầu `2026-01-01` và kết thúc `2026-12-31`. Đề tài mới ở trạng thái `Pending`.
@@ -82,17 +75,19 @@ if ($LASTEXITCODE -eq 0) { & (Join-Path $demo 'QLNCKH_OOP_FINAL.exe') }
    - Đợt `A005` từ `F03`, số tiền `150000000`, ngày `2026-06-01`.
 5. Chọn **11** để xem tổng kinh phí của `P003` là 250.000.000 đồng và chọn **12** để xem tổng theo nguồn. Thoát bằng **0**, mở lại ứng dụng rồi chọn **1** để đối chiếu trạng thái và **11** để kiểm tra lại tổng kinh phí đã lưu.
 
-6. Trên cùng đề tài P003 đang `Active`, chọn **13** và nhập `HD03`, `P003`, `2026-11-20`. Chọn **14** và nhập `HD03`, `R002`, `1` để gán Chủ tịch. Đổi vai bằng **2 → 3 → R002**, rồi chọn **15** và nhập `HD03`, `8.5`.
+6. Trên cùng đề tài P003 đang `Active`, chọn **13** và nhập `HD03`, `P003`, `2026-11-20`. Chọn **14** và nhập `HD03`, `R002`, `1` để gán Chủ tịch. Đổi vai bằng **2 → 3 → R002**, rồi chọn **15** và nhập `HD03`, `8.5`. Đổi về Chuyên viên bằng **2 → 1**, chọn **16** và nhập `P003`. Chương trình từ chối hoàn thành vì đề tài chưa có đầu ra.
 7. Đổi vai bằng **2 → 2 → R001**. Chọn **17**, nhập `PA03`, *Kết quả thử nghiệm phân loại văn bản*, `P003`, nhấn Enter để bỏ qua DOI, nhập *Tạp chí Khoa học*, `2026`. Nhập `1` ở ô số tác giả, rồi nhập `R001`, `1` (thứ tự tác giả) và `y` (tác giả liên hệ).
 8. Chọn **18**, nhập `SP03`, *Bộ dữ liệu thử*, `P003`, `DT02`, `2`. Đổi về Chuyên viên bằng **2 → 1**, rồi chọn **16** và nhập `P003`. Thoát bằng **0**.
-9. Mở lại, dùng **21** lọc `P003` và `Completed`. Đối chiếu 8,5 điểm, 250.000.000 đồng, bài báo PA03 và sản phẩm SP03. Menu **19** đếm hai bản ghi đầu ra cho P003. Menu **20** tổng hợp trên toàn hệ thống, trong đó SP03 đóng góp hai đơn vị cho loại DT02.
+9. Mở lại, dùng **21** lọc `P003` và `Completed`. Đối chiếu 8,5 điểm, 250.000.000 đồng, bài báo PA03 và sản phẩm SP03. Menu **19** đếm hai bản ghi đầu ra cho P003. Menu **20** tổng hợp trên toàn hệ thống, trong đó SP03 được tính là hai đơn vị sản phẩm thuộc loại DT02.
 
-Chỉ mở một phiên khi ghi vào cùng tệp dữ liệu. Khi khởi động, kho kiểm tra sáu danh sách lõi, quan hệ tham chiếu, bằng chứng của đề tài đã hoàn thành và giới hạn tổng kinh phí. Ứng dụng dừng trước khi vào menu nếu một bài báo thiếu liên kết đề tài hoặc đề tài `Pending` đã có hội đồng hay đầu ra. Hãy giữ tệp lỗi để đối chiếu và khôi phục bản sao lưu hợp lệ. JSON cũ chỉ có phần A vẫn có thể mở nếu dữ liệu lõi hợp lệ. UC07 cần danh mục loại sản phẩm, vì vậy demo đầy đủ dùng seed A–B trong một thư mục chạy mới.
+Chỉ mở một phiên khi ghi vào cùng tệp dữ liệu. Nếu ứng dụng báo dữ liệu không hợp lệ khi khởi động, hãy giữ tệp lỗi để đối chiếu và khôi phục bản sao lưu hợp lệ.
 
 ## 6. Phân công
 
 - **Thành viên A - Nguyễn Khánh Toàn.** UC01–UC04, State và hai cách tổng hợp kinh phí theo Strategy.
-- **Thành viên B - NGUYỄN VIỆT HOÀNG.** UC05–UC08, gồm hội đồng, chấm điểm và nghiệm thu, đầu ra nghiên cứu và báo cáo kết quả.
+- **Thành viên B - Nguyễn Việt Hoàng.** UC05–UC08, gồm hội đồng, chấm điểm và nghiệm thu, đầu ra nghiên cứu, Factory Method và Strategy báo cáo đầu ra.
+
+Hai thành viên phối hợp tích hợp UC06b qua `ICompletionEvidence` và kết nối các Strategy kinh phí và đầu ra trong UC08.
 
 ## 7. Về việc sử dụng AI
 

@@ -12,8 +12,8 @@ Chương trình C# gồm ba tầng trong cùng project. Hình dưới là sơ đ
 
 ```mermaid
 graph TD
-    subgraph Presentation ["Tầng Trình diễn (Presentation Layer)"]
-        UI["ConsoleMenu<br/>(Menu điều khiển, Nhập/Xuất, Bắt lỗi biên)"]
+    subgraph Presentation ["Tầng giao diện (Presentation Layer)"]
+        UI["ConsoleMenu<br/>(Menu điều khiển, nhập xuất, hiển thị lỗi)"]
     end
 
     subgraph Business ["Tầng Nghiệp vụ (Business Layer)"]
@@ -43,7 +43,7 @@ graph TD
             IPeopleRepo["IPeopleRepository"]
             IProjectRepo["IProjectRepository"]
             IResultRepo["IResultRepository<br/>(Kho kết quả)"]
-            IEvidence["ICompletionEvidence<br/>(Hợp đồng tích hợp A-B)"]
+            IEvidence["ICompletionEvidence<br/>(Interface tích hợp hai phân hệ)"]
             IStrategy["IReportStrategy"]
         end
     end
@@ -75,7 +75,7 @@ graph TD
 
 ## 2. Sơ đồ lớp nghiệp vụ
 
-Thiết kế tổng thể có 16 kiểu nghiệp vụ cụ thể, gồm 9 kiểu về nhân sự, đề tài, kinh phí và 7 kiểu về nghiệm thu, đầu ra. `ProjectStatusHistory` là record thuộc nhóm A. `ResearchOutput` là lớp trừu tượng cho phần đầu ra. Bội số tác giả và liên kết đề tài áp dụng cho bài báo hợp lệ đã lưu. `Paper` vừa được khởi tạo có thể chưa có tác giả.
+Mô hình có 17 kiểu nghiệp vụ gồm 15 lớp cụ thể, record `ProjectStatusHistory` và lớp trừu tượng `ResearchOutput`. Trong đó, 9 kiểu thuộc nhóm nhân sự, đề tài, kinh phí và 7 kiểu cụ thể thuộc nhóm nghiệm thu, đầu ra. Bội số tác giả và liên kết đề tài áp dụng cho bài báo hợp lệ đã lưu. `Paper` vừa được khởi tạo có thể chưa có tác giả.
 
 ### Các kiểu nghiệp vụ
 1. **Dữ liệu nền**: `Department`, `Researcher`, `DepartmentHeadTerm`, `ProjectCategory`
