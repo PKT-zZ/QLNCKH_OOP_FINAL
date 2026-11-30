@@ -1,0 +1,99 @@
+GitHub main: 3c335d92243a93c0676a919231a79f7c7abb1c86
+Phát lại 39 lượt nhập từ kịch bản chốt. Mỗi lượt mở EXE, ghi nhận console và mã thoát.
+01. Publish win-x64 từ thư mục làm việc khác; khởi tạo seed | exit=0 | JSON thay đổi=True
+  ║        HỆ THỐNG QUẢN LÝ NGHIÊN CỨU KHOA HỌC          ║
+  P001   Ứng dụng học máy trong phân loại văn bản … Active     2
+02. UC01 xem lịch sử seed | exit=0 | JSON thay đổi=False
+  Lịch sử lãnh đạo đơn vị [D01]:
+  R001: 2022-01-01 → nay
+03. UC01 tạo đơn vị | exit=0 | JSON thay đổi=True
+  Chọn: Mã đơn vị: Tên đơn vị: Ngày thành lập (yyyy-MM-dd): Đã lưu thông tin đơn vị.
+04. UC01 đổi tên; dùng lại mã khác hoa thường | exit=0 | JSON thay đổi=True
+  Chọn: Mã đơn vị: Tên đơn vị: Ngày thành lập (yyyy-MM-dd): Đã lưu thông tin đơn vị.
+05. UC01 tạo nhà nghiên cứu | exit=0 | JSON thay đổi=True
+  Chọn: Mã nhà nghiên cứu: Mã đơn vị: Họ và tên: Email: Đã lưu thông tin nhà nghiên cứu.
+06. UC01 cập nhật nhà nghiên cứu | exit=0 | JSON thay đổi=True
+  Chọn: Mã nhà nghiên cứu: Mã đơn vị: Họ và tên: Email: Đã lưu thông tin nhà nghiên cứu.
+07. UC01 giữ hồ sơ và từ chối email trùng | exit=0 | JSON thay đổi=False
+  Chọn: Mã nhà nghiên cứu: Mã đơn vị: Họ và tên: Email: [Lỗi] Email đã được sử dụng.
+08. UC02 vai Chuyên viên không được đề xuất | exit=0 | JSON thay đổi=False
+  Chọn: Mã đề tài mới: Mã loại đề tài (C01 = Cấp trường, C02 = Cấp bộ): Tên đề tài: Ngày bắt đầu (yyyy-MM-dd): Ngày kết thúc dự kiến (yyyy-MM-dd, Enter để bỏ qua): [Lỗi] Vai trò hiện tại không được thực hiện thao tác này.
+09. UC02 nhà nghiên cứu ảo không được đề xuất | exit=0 | JSON thay đổi=False
+  Chọn: Mã đề tài mới: Mã loại đề tài (C01 = Cấp trường, C02 = Cấp bộ): Tên đề tài: Ngày bắt đầu (yyyy-MM-dd): Ngày kết thúc dự kiến (yyyy-MM-dd, Enter để bỏ qua): [Lỗi] Hồ sơ nhà nghiên cứu không tồn tại.
+10. UC02 đề xuất | exit=0 | JSON thay đổi=True
+  Chọn: Mã đề tài mới: Mã loại đề tài (C01 = Cấp trường, C02 = Cấp bộ): Tên đề tài: Ngày bắt đầu (yyyy-MM-dd): Ngày kết thúc dự kiến (yyyy-MM-dd, Enter để bỏ qua): Đã tạo đề tài [P003] ở trạng thái [Pending].
+11. UC02 trùng mã có khoảng trắng và khác hoa thường | exit=0 | JSON thay đổi=False
+  Chọn: Mã đề tài mới: Mã loại đề tài (C01 = Cấp trường, C02 = Cấp bộ): Tên đề tài: Ngày bắt đầu (yyyy-MM-dd): Ngày kết thúc dự kiến (yyyy-MM-dd, Enter để bỏ qua): [Lỗi] Mã đề tài đã tồn tại.
+12. UC03 thử duyệt thiếu chủ nhiệm | exit=0 | JSON thay đổi=False
+  Chọn: Mã đề tài cần phê duyệt: [Lỗi] Đề tài cần đúng một chủ nhiệm trước khi duyệt.
+13. UC05 thử lập hội đồng khi Pending | exit=0 | JSON thay đổi=False
+  Chọn: Mã hội đồng: Mã đề tài: Ngày nghiệm thu (yyyy-MM-dd): [Lỗi] Chỉ lập hội đồng cho đề tài đang thực hiện.
+14. UC03 gán nhà nghiên cứu không tồn tại | exit=0 | JSON thay đổi=False
+  Chọn: Mã đề tài: Mã nhà nghiên cứu: Vai trò: 1 = Chủ nhiệm, 2 = Thành viên: [Lỗi] Nhà nghiên cứu không tồn tại.
+15. UC03 thêm chủ nhiệm và thành viên | exit=0 | JSON thay đổi=True
+  Chọn: Mã đề tài: Mã nhà nghiên cứu: Vai trò: 1 = Chủ nhiệm, 2 = Thành viên: Đã gán thành viên vào đề tài.
+16. UC03 duyệt thành Active | exit=0 | JSON thay đổi=True
+  Chọn: Mã đề tài cần phê duyệt: Đề tài [P003] đã được phê duyệt và chuyển sang trạng thái Active.
+17. UC03 duyệt lần thứ hai | exit=0 | JSON thay đổi=False
+  Chọn: Mã đề tài cần phê duyệt: [Lỗi] Đề tài đã được duyệt.
+18. UC04 thêm nguồn và hai đợt | exit=0 | JSON thay đổi=True
+  Chọn: Mã nguồn: Tên nguồn: Loại nguồn (Nội bộ / Ngân sách nhà nước / Tài trợ ngoài): Đã thêm nguồn kinh phí.
+  Chọn: Mã đợt phân bổ: Mã đề tài: Mã nguồn kinh phí (F01/F02): Số tiền VND (nhập số nguyên, ví dụ 1000000): Ngày phân bổ (yyyy-MM-dd): Đã phân bổ kinh phí. Tổng kinh phí đề tài [P003]: 250,000,000 đ
+19. UC04 từ chối tiền âm/quá lớn, nhập lại rồi từ chối mã đợt bị trùng | exit=0 | JSON thay đổi=False
+  Chọn: Mã đợt phân bổ: Mã đề tài: Mã nguồn kinh phí (F01/F02): Số tiền VND (nhập số nguyên, ví dụ 1000000): [Lỗi] Hãy nhập số đồng nguyên dương trong phạm vi decimal, chỉ dùng các chữ số từ 0 đến 9.
+  Số tiền VND (nhập số nguyên, ví dụ 1000000): Ngày phân bổ (yyyy-MM-dd): [Lỗi] Mã phân bổ đã tồn tại.
+20. UC05 lập hội đồng và thêm hai vai trò | exit=0 | JSON thay đổi=True
+  Chọn: Mã hội đồng: Mã đề tài: Ngày nghiệm thu (yyyy-MM-dd): Đã lập hội đồng [HD03] cho đề tài [P003].
+  Chọn: Mã hội đồng: Mã nhà nghiên cứu: Vai trò: 1 = Chủ tịch, 2 = Ủy viên: Đã gán thành viên vào hội đồng.
+21. UC05 không lập hội đồng thứ hai | exit=0 | JSON thay đổi=False
+  Chọn: Mã hội đồng: Mã đề tài: Ngày nghiệm thu (yyyy-MM-dd): [Lỗi] Đề tài đã có hội đồng nghiệm thu.
+22. UC05 không gán chủ tịch thứ hai | exit=0 | JSON thay đổi=False
+  Chọn: Mã hội đồng: Mã nhà nghiên cứu: Vai trò: 1 = Chủ tịch, 2 = Ủy viên: [Lỗi] Hội đồng đã có Chủ tịch.
+23. UC06 Chủ tịch hội đồng khác không được ghi điểm | exit=0 | JSON thay đổi=False
+  Chọn: Mã hội đồng: Điểm nghiệm thu (0-10): [Lỗi] Chỉ Chủ tịch của hội đồng này mới được ghi điểm.
+24. UC06 điểm ngoài [0,10] | exit=0 | JSON thay đổi=False
+  Chọn: Mã hội đồng: Điểm nghiệm thu (0-10): [Lỗi] Điểm nghiệm thu phải nằm trong khoảng 0 đến 10. (Parameter 'score')
+25. UC06 chưa thể hoàn thành khi thiếu điểm; P002 đã có đầu ra trong seed | exit=0 | JSON thay đổi=False
+  Chọn: Mã đề tài cần hoàn thành: [Lỗi] Cần điểm nghiệm thu và ít nhất một đầu ra để hoàn thành đề tài.
+26. UC06 điểm vượt phạm vi decimal | exit=0 | JSON thay đổi=False
+  Chọn: Mã hội đồng: Điểm nghiệm thu (0-10): [Lỗi] Hãy nhập điểm từ 0 đến 10, ví dụ 8,5.
+  Mã     Tên đề tài                                 Trạng thái SL thành viên
+27. UC05 khóa thành viên ngay cả khi lần ghi đầu cho điểm 0 | exit=0 | JSON thay đổi=True
+  Chọn: Mã hội đồng: Điểm nghiệm thu (0-10): Đã ghi điểm nghiệm thu.
+  Chọn: Mã hội đồng: Mã nhà nghiên cứu: Vai trò: 1 = Chủ tịch, 2 = Ủy viên: [Lỗi] Danh sách hội đồng đã khóa sau khi ghi điểm nghiệm thu.
+28. UC06 đúng Chủ tịch, chấp nhận dấu phẩy thập phân | exit=0 | JSON thay đổi=True
+  Chọn: Mã hội đồng: Điểm nghiệm thu (0-10): Đã ghi điểm nghiệm thu.
+29. UC06 chưa thể hoàn thành khi có điểm nhưng chưa có đầu ra | exit=0 | JSON thay đổi=False
+  Chọn: Mã đề tài cần hoàn thành: [Lỗi] Cần điểm nghiệm thu và ít nhất một đầu ra để hoàn thành đề tài.
+30. UC07 số lượng vượt int | exit=0 | JSON thay đổi=False
+  Chọn: Mã sản phẩm: Tên sản phẩm: Mã đề tài: Mã loại (DT01 = Phần mềm, DT02 = Báo cáo kỹ thuật): Số lượng: [Lỗi] Hãy nhập số nguyên từ -2147483648 đến 2147483647.
+  Mã     Tên đề tài                                 Trạng thái SL thành viên
+31. UC07 sai vai trò | exit=0 | JSON thay đổi=False
+  Chọn: Mã sản phẩm: Tên sản phẩm: Mã đề tài: Mã loại (DT01 = Phần mềm, DT02 = Báo cáo kỹ thuật): Số lượng: [Lỗi] Vai trò hiện tại không được thực hiện thao tác này.
+32. UC07 tạo bài báo và sản phẩm | exit=0 | JSON thay đổi=True
+  Chọn: Mã bài báo: Tên bài báo: Mã đề tài liên kết: DOI (Enter để bỏ qua): Nhà xuất bản/tạp chí: Năm xuất bản: Số tác giả:   Tác giả 1 - mã nhà nghiên cứu:   Tác giả 1 - thứ tự:   Tác giả 1 - là tác giả liên hệ? (y/n):   Tác giả 2 - mã nhà nghiên cứu:   Tác giả 2 - thứ tự:   Tác giả 2 - là tác giả liên hệ? (y/n): [Lỗi] Hãy nhập y hoặc n.
+  Tác giả 2 - là tác giả liên hệ? (y/n): Đã ghi Bài báo [PA03] Bài báo phân loại văn bản (Tạp chí Khoa học, 2026), 2 tác giả, DOI 10.1000/nckh.2026.003.
+  Chọn: Mã sản phẩm: Tên sản phẩm: Mã đề tài: Mã loại (DT01 = Phần mềm, DT02 = Báo cáo kỹ thuật): Số lượng: Đã ghi Sản phẩm [SP03] Bao cao thu nghiem (loại DT02, số lượng 2).
+33. UC06 hoàn thành sau khi có bằng chứng thật | exit=0 | JSON thay đổi=True
+  Chọn: Mã đề tài cần hoàn thành: Đề tài [P003] đã hoàn thành.
+34. UC04 khóa kinh phí sau nghiệm thu | exit=0 | JSON thay đổi=False
+  Chọn: Mã đợt phân bổ: Mã đề tài: Mã nguồn kinh phí (F01/F02): Số tiền VND (nhập số nguyên, ví dụ 1000000): Ngày phân bổ (yyyy-MM-dd): [Lỗi] Không thể phân bổ thêm kinh phí cho đề tài đã hoàn thành.
+35. UC06 không sửa điểm khi đã hoàn thành | exit=0 | JSON thay đổi=False
+  Chọn: Mã hội đồng: Điểm nghiệm thu (0-10): [Lỗi] Chỉ ghi điểm cho đề tài đang thực hiện.
+36. UC06 không hoàn thành hai lần | exit=0 | JSON thay đổi=False
+  Chọn: Mã đề tài cần hoàn thành: [Lỗi] Đề tài đã hoàn thành.
+37. UC07 không ghi thêm đầu ra khi đã hoàn thành | exit=0 | JSON thay đổi=False
+  Chọn: Mã sản phẩm: Tên sản phẩm: Mã đề tài: Mã loại (DT01 = Phần mềm, DT02 = Báo cáo kỹ thuật): Số lượng: [Lỗi] Chỉ ghi nhận đầu ra cho đề tài đang thực hiện.
+38. UC08 sai vai trò xem báo cáo và tra cứu | exit=0 | JSON thay đổi=False
+  Chọn: [Lỗi] Chỉ Chuyên viên mới được xem báo cáo.
+  Chọn: Mã đề tài (Enter = tất cả): Trạng thái Pending/Active/Completed (Enter = tất cả): [Lỗi] Vai trò hiện tại không được thực hiện thao tác này.
+39. UC08 mở lại, tra cứu trạng thái và bốn báo cáo | exit=0 | JSON thay đổi=False
+  [P003] Nghien cuu phan loai van ban | Completed | kinh phí 250,000,000 đ | điểm hội đồng: 8.5
+  Chọn: Mã đề tài (Enter = tất cả): Trạng thái Pending/Active/Completed (Enter = tất cả): Không có đề tài phù hợp.
+  ══ TỔNG KINH PHÍ THEO ĐỀ TÀI ══
+  ══ TỔNG KINH PHÍ THEO NGUỒN ══
+  ══ KẾT QUẢ ĐẦU RA THEO ĐỀ TÀI ══
+  ══ KẾT QUẢ ĐẦU RA THEO LOẠI ══
+  - Bài báo [PA03] Bài báo phân loại văn bản (Tạp chí Khoa học, 2026), 2 tác giả, DOI 10.1000/nckh.2026.003
+  - Sản phẩm [SP03] Bao cao thu nghiem (loại DT02, số lượng 2)
+Tổng 39 bước kiểm tra từ tiến trình EXE. Số bước lệch dự kiến: 0.

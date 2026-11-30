@@ -2,6 +2,12 @@
 
 Bài tập lớn môn Lập trình hướng đối tượng, thực hiện theo nhóm hai sinh viên. Ứng dụng dòng lệnh dùng C# và .NET 8 để mô phỏng quy trình quản lý đề tài nghiên cứu khoa học ở trường đại học.
 
+## Bộ tài liệu nộp
+
+- [Báo cáo đã ghép bìa](docs/MI4090_Nhom10_BaoCaoCuoiKy_QuanLyNCKH.pdf) có 59 trang, gồm 20 sơ đồ UML đã duyệt và Phụ lục D với [liên kết kho mã nguồn](https://github.com/PKT-zZ/QLNCKH_OOP_FINAL).
+- [Nhật ký 67 ca kiểm thử](evidence/nhat-ky-kiem-thu.txt), [39 lượt kiểm tra tích hợp](evidence/ket-qua-demo-tich-hop.txt), [kết quả mở lại P003](evidence/ket-qua-mo-lai-P003.txt) và [ảnh tra cứu P002](evidence/output_test.png).
+- [Bản chạy sẵn cho Windows x64](release/win-x64/) gồm EXE, cấu hình, dữ liệu mẫu và [hướng dẫn chạy](release/win-x64/HUONG_DAN_CHAY.md).
+
 ## 1. Phạm vi
 
 Phiên bản hiện tại có chức năng quản lý đơn vị và nhà nghiên cứu (UC01), đề xuất đề tài (UC02), gán thành viên và phê duyệt (UC03), quản lý nguồn và phân bổ kinh phí (UC04). Phân hệ B bổ sung lập hội đồng nghiệm thu (UC05), ghi điểm và hoàn thành đề tài (UC06), ghi bài báo và sản phẩm bàn giao (UC07), báo cáo và tra cứu (UC08). Menu có hai báo cáo kinh phí (theo đề tài, theo nguồn) và hai báo cáo đầu ra (theo đề tài, theo loại). Việc đổi vai trò trong menu dùng để minh họa phân quyền.
@@ -32,16 +38,18 @@ dotnet run --project .\QLNCKH_OOP_FINAL.csproj
 
 Ứng dụng đọc `config/appsettings.json` cạnh tệp chạy. Ở lần chạy đầu, ứng dụng tạo tệp `data/nckh.json` từ `Data/seed.json`. Với `dotnet run` theo lệnh trên, tệp làm việc nằm dưới `bin\Debug\net8.0`. Mở lại cùng bản chạy sẽ đọc tiếp dữ liệu đã lưu.
 
-### Đóng gói
+### Bản chạy sẵn cho Windows x64
 
-Lệnh sau tạo bản chạy cho Windows x64. Máy chạy cần có .NET 8 Runtime x64.
+Trên Windows x64 đã cài **.NET 8 Runtime x64**, mở `release/win-x64/QLNCKH_OOP_FINAL.exe` từ thư mục repo có quyền ghi. Giữ `config/appsettings.json` và `Data/seed.json` trong các thư mục con cạnh EXE. Lần đầu chạy, ứng dụng tạo `data/nckh.json` từ dữ liệu mẫu.
+
+Nhóm đã mở EXE và tra cứu thành công P002 trên hai máy Windows 11 x64. Nhật ký kiểm thử và ảnh tra cứu được dẫn ở phần Bộ tài liệu nộp.
+
+Nếu cần tự dựng một bản EXE từ mã nguồn bằng .NET 8 SDK, xuất sang một thư mục riêng:
 
 ```powershell
-dotnet publish .\QLNCKH_OOP_FINAL.csproj -c Release -r win-x64 --self-contained false -o .\dist
-.\dist\QLNCKH_OOP_FINAL.exe
+dotnet publish .\QLNCKH_OOP_FINAL.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o .\dist\local-publish
+.\dist\local-publish\QLNCKH_OOP_FINAL.exe
 ```
-
-Bản nộp dùng `Data/seed.json` của bản tích hợp A–B. Sao chép cả thư mục `dist` sang một thư mục mới có quyền ghi, giữ các tệp thực thi, tệp .NET, `config/appsettings.json` và `Data/seed.json`. Khi đóng gói, chỉ kèm dữ liệu mẫu và để ứng dụng tự tạo `data/nckh.json` khi giảng viên mở `QLNCKH_OOP_FINAL.exe` lần đầu. Giữ tệp dữ liệu làm việc hiện có ở thư mục cũ.
 
 ## 4. Kiểm thử
 
