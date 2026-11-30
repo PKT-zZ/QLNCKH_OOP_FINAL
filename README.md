@@ -41,7 +41,7 @@ dotnet run --project .\QLNCKH_OOP_FINAL.csproj
 
 Trên Windows x64 đã cài **.NET 8 Runtime x64**, mở `release/win-x64/QLNCKH_OOP_FINAL.exe` từ thư mục repo có quyền ghi. Giữ `config/appsettings.json` và `Data/seed.json` trong các thư mục con cạnh EXE. Lần đầu chạy, ứng dụng tạo `data/nckh.json` từ dữ liệu mẫu.
 
-Nhóm đã mở EXE và tra cứu thành công P002 trên hai máy Windows 11 x64. Gói `QLNCKH_OOP_win-x64_3c335d9.zip` có thể được cung cấp riêng. Nhật ký kiểm thử và ảnh tra cứu được dẫn ở phần Bộ tài liệu nộp.
+Nhóm đã mở EXE và tra cứu thành công P002 trên hai máy Windows 11 x64. Nhật ký kiểm thử và ảnh tra cứu được dẫn ở phần Bộ tài liệu nộp.
 
 Nếu cần tự dựng một bản EXE từ mã nguồn bằng .NET 8 SDK, xuất sang một thư mục riêng:
 
