@@ -4,7 +4,6 @@ Bài tập lớn môn Lập trình hướng đối tượng, thực hiện theo 
 
 ## Bộ tài liệu nộp
 
-- [Báo cáo bài tập lớn](docs/MI4090_Nhom10_BaoCaoCuoiKy_QuanLyNCKH.pdf).
 - [Nhật ký 67 ca kiểm thử](evidence/nhat-ky-kiem-thu.txt), [39 lượt kiểm tra tích hợp](evidence/ket-qua-demo-tich-hop.txt), [kết quả mở lại P003](evidence/ket-qua-mo-lai-P003.txt) và [ảnh tra cứu P002](evidence/output_test.png).
 - [Bản chạy sẵn cho Windows x64](release/win-x64/) gồm EXE, cấu hình, dữ liệu mẫu và [hướng dẫn chạy](release/win-x64/HUONG_DAN_CHAY.md).
 
